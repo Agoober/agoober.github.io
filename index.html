@@ -6,8 +6,8 @@
   <title>Crema — Privacy Policy</title>
   <meta name="description" content="Privacy Policy for Crema, a personal espresso brewing log app for iPhone and iPad." />
 
-  <!-- Fonts: Zodiak (display) + Satoshi (body) via Fontshare -->
-  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <!-- Fonts: Source Serif 4 (display) + Schibsted Grotesk (body), hosted here -->
+  <link href="fonts/fonts.css" rel="stylesheet" />
 
   <style>
     /* ── Design Tokens ───────────────────────────────────────────── */
@@ -31,8 +31,8 @@
 
       --color-link:            #7b4a1a;
 
-      --font-display: 'Zodiak', 'Georgia', serif;
-      --font-body:    'Satoshi', 'Helvetica Neue', sans-serif;
+      --font-display: 'Source Serif 4', 'Georgia', serif;
+      --font-body:    'Schibsted Grotesk', 'Helvetica Neue', sans-serif;
 
       --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
       --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
@@ -351,6 +351,9 @@
       color: var(--color-text-faint);
       max-width: none;
     }
+    .policy-langs { margin-top: 1rem; font-size: 0.875rem; color: var(--color-text-muted); }
+    .policy-langs a { color: var(--color-primary); }
+    .policy-langs a[aria-current] { color: inherit; text-decoration: none; font-weight: 700; }
   </style>
 </head>
 
@@ -391,13 +394,14 @@
     <div class="policy-header">
       <span class="policy-label">Legal</span>
       <h1>Privacy Policy</h1>
-      <p class="policy-meta">Effective date: <time datetime="2026-12-16">2026-12-16</time></p>
+      <p class="policy-meta">Effective date: <time datetime="2026-12-24">2026-12-24</time></p>
       <p class="policy-lead">
         Crema ("the app") is a personal espresso brewing log for iPhone, iPad, and Apple Watch,
         developed by Zhifan Liang. This policy explains what the app does and does not do with your data.
         In short: there is no account, no server, no analytics, and no advertising. Your log stays on
         your devices and in your own iCloud.
       </p>
+      <nav class="policy-langs" aria-label="Languages"><a href="./" lang="en" aria-current="page">English</a> · <a href="zh-hans.html" lang="zh-Hans">简体中文</a> · <a href="zh-hant.html" lang="zh-Hant">繁體中文</a></nav>
     </div>
 
     <!-- Section 1 -->
@@ -434,7 +438,7 @@
       <ul>
         <li><span>Is stored in <strong>your own private iCloud database</strong> (Apple's CloudKit private database, container <code>iCloud.com.zliang.crema</code>) and counts toward your iCloud storage.</span></li>
         <li><span><strong>Cannot be accessed by the developer</strong>. We have no server and no way to read your iCloud data.</span></li>
-        <li><span>Is protected by Apple's iCloud security, including end-to-end encryption if you turn on Advanced Data Protection, and is governed by <a href="https://www.apple.com/legal/privacy/data/en/icloud/">Apple's iCloud privacy policy</a>.</span></li>
+        <li><span>Is protected by Apple's iCloud security, including end-to-end encryption if you turn on Advanced Data Protection. See <a href="https://support.apple.com/en-us/102651">Apple's iCloud data security overview</a>.</span></li>
       </ul>
       <p>
         Crema also keeps one small flag in your iCloud key-value storage: whether it has already
@@ -458,7 +462,7 @@
         <li><span><strong>Apple Watch.</strong> Your iPhone sends the same summary and your open beans to your paired Apple Watch, and the watch sends shots you log on it back to your iPhone. This goes directly between your own devices through Apple's Watch connectivity. The watch keeps only a copy of that summary, your recent shots, and any shot you haven't saved or sent yet.</span></li>
         <li><span><strong>Siri and Shortcuts.</strong> If you use Crema's Siri phrases, Apple processes your voice request under <a href="https://www.apple.com/legal/privacy/data/en/ask-siri-dictation/">Apple's Siri privacy policy</a>. Crema receives only the resulting request (such as the numbers of a shot) and handles it on your device.</span></li>
         <li><span><strong>Spotlight.</strong> On iOS 18 and later, Crema adds your bean names to your device's Spotlight index so you can search for them. The index stays on your device.</span></li>
-        <li><span><strong>Apple Intelligence.</strong> On supported devices, Crema may use Apple's <strong>on-device</strong> language model to word dial-in advice or to read a spoken shot description. This runs entirely on your device; nothing is sent to the developer or to a server.</span></li>
+        <li><span><strong>Apple Intelligence.</strong> On supported devices, Crema may use Apple's <strong>on-device</strong> language model to word dial-in advice or to read a spoken shot description. This runs entirely on your device; nothing is sent to the developer or to a server. From version 1.13, it is turned off for App Store accounts in China mainland. To know that, Crema asks the App Store on your device which country your account is in and remembers the answer on that device only.</span></li>
         <li><span><strong>Notifications.</strong> If you turn on Reminders, Crema schedules <strong>local</strong> notifications on your device for roast aging, bags running low, and machine maintenance, from what you entered. No data leaves your device.</span></li>
       </ul>
     </section>
@@ -472,6 +476,7 @@
         <li><span><strong>Sharing a recipe.</strong> Sharing a shot as a link or QR code includes the recipe: bean name, roaster, roast level, origin, process, dose, yield, time, and, if set, grind, grinder name, temperature, pre-infusion, and basket. It goes only where you send it.</span></li>
         <li><span><strong>Imports.</strong> Files you import (Crema backups, CSV files, or exports from other coffee apps) are read on your device.</span></li>
         <li><span><strong>Copies on this device.</strong> Before an import, an erase, or a restore, Crema saves a full copy of your library (photos included) in the app's storage on that device, so you can go back. The newest three are kept and listed in Settings under Copies on this device. They aren't synced to iCloud, but they are included in your device's standard backup.</span></li>
+        <li><span><strong>Old library kept aside.</strong> If Crema ever can't read its library, it keeps the old files on that device and starts a new library, so you can bring the old one back (<strong>Settings &rarr; Recover old library</strong>). These files aren't synced to iCloud, but they are included in your device's standard backup. Erase all data doesn't remove them; deleting the app does.</span></li>
         <li><span><strong>Weekly backup (optional).</strong> If you turn it on, Crema saves a full backup file once a week to a folder you choose in Files and keeps the five newest. If that folder syncs (for example, iCloud Drive), the file goes wherever that service stores it. We never see it.</span></li>
       </ul>
     </section>
@@ -493,7 +498,7 @@
       <h2>What the app sends over the network</h2>
       <p>
         <strong>Nothing of its own.</strong> Apart from Apple services described above (iCloud sync,
-        Siri, and App Store purchases), Crema makes no network requests. There is no analytics SDK, no
+        Siri, and the App Store), Crema makes no network requests. There is no analytics SDK, no
         crash reporter, no advertising, no third-party tracking, and no telemetry of any kind. We do not
         operate any server.
       </p>
@@ -544,6 +549,15 @@
       <p>
         Questions? Reach us at
         <a href="mailto:agooberz@gmail.com">agooberz@gmail.com</a>.
+      </p>
+      <p>
+        If you email us, we receive your email address and what you send, and use it only to answer
+        you and fix the problem.
+      </p>
+      <p>
+        Crema's web pages use no analytics and no cookies. They are hosted on GitHub Pages, and GitHub
+        logs visitors' IP addresses for security: see the
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.
       </p>
     </section>
   </main>

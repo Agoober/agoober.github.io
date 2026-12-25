@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crema 隐私政策</title>
+  <meta name="description" content="Crema 隐私政策：一款适用于 iPhone、iPad 和 Apple Watch 的个人意式咖啡记录工具。" />
+
+  <!-- Fonts: Source Serif 4 (display) + Schibsted Grotesk (body), hosted here -->
+  <link href="fonts/fonts.css" rel="stylesheet" />
+
+  <style>
+    /* ── Design Tokens ───────────────────────────────────────────── */
+    :root, [data-theme="light"] {
+      --color-bg:              #f7f0e6;
+      --color-surface:         #faf5ed;
+      --color-surface-2:       #fdf9f4;
+      --color-surface-offset:  #ede5d8;
+      --color-border:          #d9cebe;
+      --color-divider:         #e2d9cc;
+
+      --color-text:            #2c1f10;
+      --color-text-muted:      #7a6a56;
+      --color-text-faint:      #b8a898;
+      --color-text-inverse:    #fdf8f2;
+
+      --color-primary:         #7b4a1a;
+      --color-primary-hover:   #5e3512;
+      --color-primary-light:   #c8a07a;
+      --color-accent:          #c47d2a;
+
+      --color-link:            #7b4a1a;
+
+      --font-display: 'Source Serif 4', 'Georgia', serif;
+      --font-body:    'Schibsted Grotesk', 'Helvetica Neue', sans-serif;
+
+      --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+      --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+      --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+      --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+      --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+      --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+
+      --shadow-sm: 0 1px 3px rgba(44, 31, 16, 0.07);
+      --shadow-md: 0 4px 14px rgba(44, 31, 16, 0.09);
+
+      --content-narrow: 680px;
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --color-bg:              #1a1208;
+      --color-surface:         #211608;
+      --color-surface-2:       #27190d;
+      --color-surface-offset:  #1e1508;
+      --color-border:          #3a2c1a;
+      --color-divider:         #2e2112;
+
+      --color-text:            #e8d9c4;
+      --color-text-muted:      #9a8872;
+      --color-text-faint:      #5e4e3c;
+      --color-text-inverse:    #2c1f10;
+
+      --color-primary:         #d9965a;
+      --color-primary-hover:   #f2b07a;
+      --color-primary-light:   #a06630;
+      --color-accent:          #e8a84a;
+
+      --color-link:            #d9965a;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --color-bg:              #1a1208;
+        --color-surface:         #211608;
+        --color-surface-2:       #27190d;
+        --color-surface-offset:  #1e1508;
+        --color-border:          #3a2c1a;
+        --color-divider:         #2e2112;
+        --color-text:            #e8d9c4;
+        --color-text-muted:      #9a8872;
+        --color-text-faint:      #5e4e3c;
+        --color-text-inverse:    #2c1f10;
+        --color-primary:         #d9965a;
+        --color-primary-hover:   #f2b07a;
+        --color-primary-light:   #a06630;
+        --color-accent:          #e8a84a;
+        --color-link:            #d9965a;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    /* ── Reset ───────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-text-size-adjust: none;
+      text-size-adjust: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--space-16);
+      hanging-punctuation: first last;
+    }
+    body {
+      min-height: 100dvh;
+      line-height: 1.7;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      transition: background-color var(--transition), color var(--transition);
+    }
+    img, picture, svg { display: block; max-width: 100%; height: auto; }
+    p, li, figcaption { text-wrap: pretty; max-width: 72ch; }
+    h1, h2, h3, h4 { text-wrap: balance; line-height: 1.2; }
+    a, button { transition: color var(--transition), background var(--transition), opacity var(--transition); }
+    button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ── Layout ──────────────────────────────────────────────────── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: color-mix(in srgb, var(--color-bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-divider);
+      padding: var(--space-4) var(--space-6);
+    }
+    .header-inner {
+      max-width: var(--content-narrow);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+      color: var(--color-text);
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+    .logo-name {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--color-text);
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full, 9999px);
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+    }
+    .theme-toggle:hover { color: var(--color-text); border-color: var(--color-primary); }
+
+    /* ── Main content ────────────────────────────────────────────── */
+    main {
+      max-width: var(--content-narrow);
+      margin: 0 auto;
+      padding: var(--space-16) var(--space-6) var(--space-20);
+    }
+
+    .policy-header {
+      margin-bottom: var(--space-12);
+      padding-bottom: var(--space-8);
+      border-bottom: 2px solid var(--color-primary-light);
+    }
+    .policy-label {
+      display: inline-block;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-4);
+    }
+    .policy-header h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-4);
+    }
+    .policy-meta {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+    .policy-meta time {
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+
+    /* Lead paragraph */
+    .policy-lead {
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      margin-top: var(--space-6);
+      line-height: 1.75;
+    }
+
+    /* Sections */
+    .policy-section {
+      margin-top: var(--space-10);
+    }
+    .policy-section + .policy-section {
+      padding-top: var(--space-8);
+      border-top: 1px solid var(--color-divider);
+    }
+
+    .section-number {
+      display: inline-block;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-2);
+    }
+    .policy-section h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: var(--space-4);
+      letter-spacing: -0.01em;
+    }
+    .policy-section p {
+      color: var(--color-text);
+      line-height: 1.75;
+      margin-bottom: var(--space-4);
+    }
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    /* Lists inside sections */
+    .policy-section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+    .policy-section ul li {
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-start;
+      color: var(--color-text);
+      line-height: 1.65;
+      max-width: 72ch;
+    }
+    .policy-section ul li::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      flex-shrink: 0;
+      margin-top: 0.55em;
+    }
+
+    /* Sub-list for "Is governed by" Apple link */
+    .policy-section ul.sub-list {
+      margin-left: var(--space-6);
+    }
+
+    /* Highlight / callout box */
+    .callout {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-5);
+      margin-top: var(--space-4);
+    }
+    .callout p {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      margin: 0;
+    }
+    .callout strong {
+      color: var(--color-primary);
+    }
+
+    /* Links */
+    a {
+      color: var(--color-link);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+    a:hover { opacity: 0.75; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--color-divider);
+      padding: var(--space-8) var(--space-6);
+      text-align: center;
+    }
+    .site-footer p {
+      font-size: var(--text-xs);
+      color: var(--color-text-faint);
+      max-width: none;
+    }
+    .policy-langs { margin-top: 1rem; font-size: 0.875rem; color: var(--color-text-muted); }
+    .policy-langs a { color: var(--color-primary); }
+    .policy-langs a[aria-current] { color: inherit; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Crema 首页">
+        <!-- SVG logo: stylized espresso cup -->
+        <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cup body -->
+          <path d="M6 12 L8 26 Q8 28 10 28 L22 28 Q24 28 24 26 L26 12 Z" fill="var(--color-primary)" opacity="0.15"/>
+          <path d="M6 12 L8 26 Q8 28 10 28 L22 28 Q24 28 24 26 L26 12 Z" stroke="var(--color-primary)" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+          <!-- Handle -->
+          <path d="M24 16 Q29 16 29 21 Q29 26 24 25" stroke="var(--color-primary)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <!-- Saucer -->
+          <path d="M4 12 Q4 10 16 10 Q28 10 28 12 L26 12 L6 12 Z" fill="var(--color-primary)" opacity="0.12"/>
+          <path d="M4 12 Q16 10 28 12" stroke="var(--color-primary)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <!-- Steam wisps -->
+          <path d="M12 7 Q13 5 12 3" stroke="var(--color-accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.7"/>
+          <path d="M16 7 Q17 5 16 3" stroke="var(--color-accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.7"/>
+          <path d="M20 7 Q21 5 20 3" stroke="var(--color-accent)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.7"/>
+        </svg>
+        <span class="logo-name">Crema</span>
+      </a>
+
+      <button class="theme-toggle" data-theme-toggle aria-label="切换到深色模式">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Main ────────────────────────────────────────────────────── -->
+  <main>
+    <div class="policy-header">
+      <span class="policy-label">法律信息</span>
+      <h1>隐私政策</h1>
+      <p class="policy-meta">生效日期：<time datetime="2026-12-24">2026-12-24</time></p>
+      <p class="policy-lead">Crema（“本应用”）是一款个人意式咖啡记录工具，适用于 iPhone、iPad 和 Apple Watch，由 Zhifan Liang 开发。本政策说明本应用如何处理你的数据。<br /><br />简单来说：没有账号，没有服务器，没有统计分析，没有广告。你的记录保存在你的设备上和你自己的 iCloud 中。
+</p>
+      <nav class="policy-langs" aria-label="语言"><a href="./" lang="en">English</a> · <a href="zh-hans.html" lang="zh-Hans" aria-current="page">简体中文</a> · <a href="zh-hant.html" lang="zh-Hant">繁體中文</a></nav>
+    </div>
+
+    <section class="policy-section" id="section-1">
+      <span class="section-number">01</span>
+      <h2>本应用保存什么</h2>
+      <p>Crema 保存你输入的内容：</p>
+      <ul>
+        <li><span><strong>咖啡豆</strong>：名称、烘焙商、烘焙度、烘焙日期和开封日期、产地、处理法、品种、生产者、每袋重量、价格、冷冻时间、备注，以及可选的咖啡袋照片和起始配方。</span></li>
+        <li><span><strong>萃取</strong>：日期和时间、磨豆机和咖啡机名称、研磨度、粉量、萃取量、时间、温度、压力、配方细节（预浸、粉碗、布粉、饮品类型、水）、评分、味道、风味标签、品尝笔记、调试建议，以及可选的照片。</span></li>
+        <li><span><strong>设备</strong>：你的磨豆机和咖啡机、它们的设置、维护日期和提醒，以及每台磨豆机磨过的咖啡量。</span></li>
+        <li><span><strong>偏好设置</strong>：外观、应用图标，以及同步、通知和计时器设置。</span></li>
+      </ul>
+      <p>这些数据保存在你设备上本应用的数据库中。如果你把设备备份到 iCloud 或电脑，它们也会包含在设备的标准备份里。本应用不需要登录，也不会询问你的姓名、电子邮箱或位置。</p>
+      <p>只有在你选择拍照或选取照片时才会添加照片。拍照时，Crema 会请求相机权限。从图库选取时，Apple 的照片选择器只把你选中的照片交给 Crema，Crema 看不到图库中的其他照片。</p>
+    </section>
+
+    <section class="policy-section" id="section-2">
+      <span class="section-number">02</span>
+      <h2>iCloud 同步</h2>
+      <p>iCloud 同步<strong>默认开启</strong>，这样你的咖啡豆、萃取（含照片）和设备会出现在登录同一 Apple 账户的每台设备上。这些数据：</p>
+      <ul>
+        <li><span>保存在<strong>你自己的 iCloud 私有数据库</strong>中（Apple 的 CloudKit 私有数据库，容器为 <code>iCloud.com.zliang.crema</code>），并占用你的 iCloud 储存空间。</span></li>
+        <li><span><strong>开发者无法访问。</strong> 我们没有服务器，也没有任何途径读取你的 iCloud 数据。</span></li>
+        <li><span>受 Apple 的 iCloud 安全机制保护，详见 Apple 的 <a href="https://support.apple.com/zh-cn/102651">iCloud 数据安全说明</a>。如果你的 Apple 账户的国家或地区设为中国大陆，你的 iCloud 由云上贵州运营，适用 <a href="https://www.apple.com/legal/internet-services/icloud/cn_si/gcbd-terms.html">iCloud（由云上贵州运营）条款与条件</a>。</span></li>
+      </ul>
+      <p>Crema 还会在你的 iCloud 键值储存中保留一个小标记，记录是否已经添加过示例内容，以免重新安装后重复添加。</p>
+      <p>你可以在 Crema 的<strong>设置 → 同步</strong>中关闭同步（下次打开本应用时生效）。已在 iCloud 中的数据会一直保留，直到你删除：在同步开启时使用 Crema 设置中的“清除所有数据”，或在 iOS“设置”中从 iCloud 储存空间删除 Crema 的数据。清除之前，Crema 会在该设备上保留一份资料库副本（见第 4 节），该副本不会同步到 iCloud。</p>
+    </section>
+
+    <section class="policy-section" id="section-3">
+      <span class="section-number">03</span>
+      <h2>小组件、Apple Watch、Siri 和通知</h2>
+      <ul>
+        <li><span><strong>小组件和实时活动。</strong> Crema 会把一份简短摘要（正在使用的豆子、烘焙后天数、其他已开封的豆子、上一杯、简短的调试建议和到期的维护）保存在设备上的共享文件夹中，供小组件和锁定屏幕计时器显示。它不会离开设备。</span></li>
+        <li><span><strong>Apple Watch。</strong> iPhone 会把同一份摘要和已开封的豆子发送到你配对的 Apple Watch，手表会把在手表上记录的萃取发回 iPhone。数据通过 Apple 的手表连接功能直接在你自己的设备之间传输。手表只保留该摘要、最近的萃取，以及尚未保存或发送的萃取。</span></li>
+        <li><span><strong>Siri 和快捷指令。</strong> 如果你使用 Crema 的 Siri 短语，Apple 会按照 <a href="https://www.apple.com/legal/privacy/data/zh-cn/ask-siri-dictation/">Apple 的 Siri 隐私说明</a>处理你的语音请求。Crema 只会收到处理后的请求（例如一杯的数值），并在你的设备上处理。</span></li>
+        <li><span><strong>聚焦搜索。</strong> 在 iOS 18 及更高版本上，Crema 会把豆子名称加入设备的聚焦搜索索引，方便你搜索。该索引保留在设备上。</span></li>
+        <li><span><strong>设备端语言模型。</strong> 从 1.13 版起，对于中国大陆的 App Store 账户，Crema <strong>不使用</strong> Apple 的设备端语言模型。在其他国家或地区的受支持设备上，Crema 可能用它来组织调试建议的措辞，或读取口述的萃取描述；这完全在设备上进行，不会向开发者或任何服务器发送内容。为了判断这一点，Crema 会在设备上向 App Store 查询你的账户所属的国家或地区，并只在该设备上记住结果。</span></li>
+        <li><span><strong>通知。</strong> 如果你开启提醒，Crema 会根据你输入的内容，在设备上安排有关养豆、豆子快用完和机器维护的本地通知。数据不会离开设备。</span></li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="section-4">
+      <span class="section-number">04</span>
+      <h2>导出、分享和导入</h2>
+      <ul>
+        <li><span><strong>备份和导出。</strong> 完整备份（JSON，含照片）和表格导出（CSV）会生成一个文件并打开系统的共享菜单。文件去向完全由你决定，我们看不到。</span></li>
+        <li><span><strong>分享配方。</strong> 以链接或二维码分享一杯时，会包含配方：豆子名称、烘焙商、烘焙度、产地、处理法、粉量、萃取量、时间，以及（如已设置）研磨度、磨豆机名称、温度、预浸和粉碗。它只会发送到你选择的地方。</span></li>
+        <li><span><strong>导入。</strong> 你导入的文件（Crema 备份、CSV 文件或其他咖啡应用的导出文件）在你的设备上读取。</span></li>
+        <li><span><strong>此设备上的副本。</strong> 在导入、清除或恢复之前，Crema 会在该设备的应用储存空间中保存一份完整的资料库副本（含照片），方便你还原。只保留较新的三份，列在“设置”的“此设备上的副本”中。它们不会同步到 iCloud，但会包含在设备的标准备份里。</span></li>
+        <li><span><strong>保留的旧资料库。</strong> 如果 Crema 无法读取资料库，会把旧文件保留在该设备上，并新建一个资料库，方便你日后找回（“设置”中的“恢复旧资料库”）。这些文件不会同步到 iCloud，但会包含在设备的标准备份里。“清除所有数据”不会删除它们；删除本应用会一并删除。</span></li>
+        <li><span><strong>每周备份（可选）。</strong> 如果开启，Crema 每周会把一份完整备份保存到你在“文件”中选择的文件夹，并保留较新的五份。如果该文件夹会同步（例如 iCloud 云盘），文件会保存在该服务存放文件的地方。我们看不到。</span></li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="section-5">
+      <span class="section-number">05</span>
+      <h2>打赏</h2>
+      <p>打赏是可选的 App 内购买，不会解锁任何内容。付款由 Apple 通过 App Store 处理；Crema 不会收到你的付款信息，也不知道你是谁。Apple 只向开发者提供汇总的销售报告。</p>
+    </section>
+
+    <section class="policy-section" id="section-6">
+      <span class="section-number">06</span>
+      <h2>本应用通过网络发送什么</h2>
+      <p><strong>本应用自身不发送任何内容。</strong> 除上述 Apple 服务（iCloud 同步、Siri 和 App Store）外，Crema 不发出网络请求。没有统计分析 SDK，没有崩溃报告工具，没有广告，没有第三方跟踪，也没有任何形式的遥测。我们不运营任何服务器。</p>
+      <p>如果你在设备设置（隐私与安全性 → 分析与改进）中选择与 App 开发者共享分析数据，Apple 可能会向我们提供匿名的崩溃报告和使用统计。这由你在 iOS 中控制，不在 Crema 中。</p>
+    </section>
+
+    <section class="policy-section" id="section-7">
+      <span class="section-number">07</span>
+      <h2>你的选择</h2>
+      <ul>
+        <li><span>在本应用中删除任意豆子、萃取或设备，或在设置中清除所有数据。清除会移除此设备上的豆子、萃取和设备；如果同步已开启，也会移除 iCloud 中的数据。Crema 会先在此设备上保留一份副本，方便你撤销（见第 4 节）。</span></li>
+        <li><span>在设置中开启或关闭 iCloud 同步和提醒。</span></li>
+        <li><span>删除本应用会移除该设备上的数据，包括保存在其中的副本。iCloud 中的数据会保留，直到你按上述方式删除。</span></li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="section-8">
+      <span class="section-number">08</span>
+      <h2>儿童</h2>
+      <p>Crema 适合各年龄段使用，但并非面向 14 岁以下的儿童，也不会有意收集任何人的信息。</p>
+    </section>
+
+    <section class="policy-section" id="section-9">
+      <span class="section-number">09</span>
+      <h2>变更</h2>
+      <p>如果本政策有变更，新版本会发布在本网址，并注明新的生效日期。</p>
+    </section>
+
+    <section class="policy-section" id="section-10">
+      <span class="section-number">10</span>
+      <h2>联系方式</h2>
+      <p>如有疑问，请发送邮件至：<a href="mailto:agooberz@gmail.com">agooberz@gmail.com</a></p>
+      <p>如果你给我们发送邮件，我们会收到你的邮箱地址和你发送的内容，并只用于回复你和解决问题。</p>
+      <p>Crema 的网页不使用统计分析，也不使用 Cookie。网页托管在 GitHub Pages 上，GitHub 会出于安全目的记录访客的 IP 地址，详见 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明（英文）</a>。</p>
+    </section>
+  </main>
+
+  <!-- ── Footer ──────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Zhifan Liang · Crema · 保留所有权利</p>
+  </footer>
+
+  <!-- ── Scripts ─────────────────────────────────────────────────── -->
+  <script>
+    // Dark/light mode toggle
+    (function () {
+      const toggle = document.querySelector('[data-theme-toggle]');
+      const root   = document.documentElement;
+      const sunIcon  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+      const moonIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      if (toggle) toggle.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
+
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          theme = theme === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', theme);
+          toggle.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
+          toggle.setAttribute('aria-label', theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+        });
+      }
+    })();
+
+    // Current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
